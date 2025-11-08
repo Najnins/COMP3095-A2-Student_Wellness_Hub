@@ -1,0 +1,10 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: goal-tracking-service
+  data:
+    mongodb:
+      uri: mongodb+srv://appuser:app3095@cluster0.q2db8be.mongodb.net/goalsdb?retryWrites=true&w=majority&appName=Cluster0
+

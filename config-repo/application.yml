@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    username: postgres
+    password: postgres
+
+  data:
+    mongodb:
+      uri: mongodb://mongodb:27017/goalsdb
+
+  redis:
+    host: redis
+    port: 6379
+
+logging:
+  level:
+    org.springframework: INFO
+    com.gbc: DEBUG

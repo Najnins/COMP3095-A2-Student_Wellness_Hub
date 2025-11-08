@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      routes:
+        - id: wellness-resource
+          uri: http://wellness-resource-service:8081
+          predicates:
+            - Path=/api/resources/**
+        - id: goal-tracking
+          uri: http://goal-tracking-service:8082
+          predicates:
+            - Path=/api/goals/**
+        - id: event
+          uri: http://event-service:8083
+          predicates:
+            - Path=/api/events/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
