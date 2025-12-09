@@ -1,0 +1,113 @@
+{
+  "info": {
+    "_postman_id": "b5d2d5a0-d153-4f01-bc47-9c9c13f2a222",
+    "name": "Student Wellness Hub - Part 2 Kafka Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+
+    {
+      "name": "1 - Login (Get Access Token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "password" },
+            { "key": "client_id", "value": "wellness-client" },
+            { "key": "client_secret", "value": "YOUR_CLIENT_SECRET" },
+            { "key": "username", "value": "student1" },
+            { "key": "password", "value": "student123" }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/realms/student-wellness/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["realms", "student-wellness", "protocol", "openid-connect", "token"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.environment.set(\"ACCESS_TOKEN\", json.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "2 - Create Goal (Kafka Producer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ACCESS_TOKEN}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Meditate Daily\",\n  \"description\": \"10 minutes per day\",\n  \"category\": \"mindfulness\",\n  \"status\": \"in-progress\",\n  \"targetDate\": \"2025-12-31\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:9001/goals",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9001",
+          "path": ["goals"]
+        }
+      }
+    },
+
+    {
+      "name": "3 - Complete Goal (Publishes Kafka Event)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ACCESS_TOKEN}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:9001/goals/GOAL_ID/complete",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9001",
+          "path": ["goals", "GOAL_ID", "complete"]
+        }
+      }
+    },
+
+    {
+      "name": "4 - Event Service Verifies Goal Completed",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9001/events/recommendations",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9001",
+          "path": ["events", "recommendations"]
+        }
+      }
+    },
+
+    {
+      "name": "5 - Wellness Service Resource Popularity",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9001/resources/popular",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9001",
+          "path": ["resources", "popular"]
+        }
+      }
+    }
+
+  ]
+}

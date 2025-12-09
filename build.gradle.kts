@@ -18,7 +18,10 @@ subprojects {
     repositories {
         mavenCentral()
     }
-
+    dependencies {
+        "implementation"("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0")
+        "testImplementation"("org.springframework.boot:spring-boot-starter-test")
+    }
     tasks.withType<Test> {
         useJUnitPlatform()
     }

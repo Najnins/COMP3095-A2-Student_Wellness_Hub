@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Student Wellness Hub - Part 3 (Circuit Breaker)",
+    "_postman_id": "c38e9f5a-54d5-4324-9ad6-ccbf738d5b91",
+    "description": "Tests for Circuit Breaker, fallback, and metrics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+
+    {
+      "name": "NORMAL CALL – Get Wellness Resources",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/resources/category/mindfulness",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "resources", "category", "mindfulness"]
+        }
+      }
+    },
+
+    {
+      "name": "CIRCUIT BREAKER CALL – Goal Service Triggers Wellness Lookup",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/goals/suggestions/mindfulness",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "goals", "suggestions", "mindfulness"]
+        }
+      }
+    },
+
+    {
+      "name": "FALLBACK TEST – Wellness Service DOWN",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/goals/suggestions/mindfulness",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "goals", "suggestions", "mindfulness"]
+        }
+      }
+    },
+
+    {
+      "name": "CIRCUIT BREAKER METRICS",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/actuator/metrics/resilience4j.circuitbreaker.state",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["actuator", "metrics", "resilience4j.circuitbreaker.state"]
+        }
+      }
+    },
+
+    {
+      "name": "ALL ACTUATOR METRICS",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/actuator/metrics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["actuator", "metrics"]
+        }
+      }
+    }
+
+  ]
+}

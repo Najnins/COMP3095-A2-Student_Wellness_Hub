@@ -1,15 +1,81 @@
+<<<<<<< HEAD
 # COMP3095-Assignment2-wellness-hub
+=======
+# Student Wellness Hub – Secure Microservices Platform
+
+This project demonstrates a secure, event-driven microservices architecture using:
+
+-Spring Cloud Gateway
+
+-Keycloak Authentication & Role-Based Authorization
+
+-Kafka + Schema Registry for Async Messaging
+
+-Resilience4J Circuit Breaker for Fault Tolerance
+
+-PostgreSQL, MongoDB, Redis
+
+-Docker & Docker Compose
+
+>>>>>>> 8d9c88d (Save local changes before syncing main)
 
 
-## Getting started
+## PART 1 – Secure API Gateway & Authentication
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Objective
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Secure all service access and enforce role-based authorization using Keycloak + API Gateway.
 
-## Add your files
+Keycloak Integration
+
+Realm: student-wellness
+
+Roles:
+
+student
+
+staff
+
+Role Restrictions
+
+Role	Permissions
+student	Create goals, Register for wellness events
+staff	Create, Update, Delete wellness resources
 
 
+## PART 2 – Kafka + Schema Registry (Event-Driven Architecture)
+
+Objective
+
+Enable asynchronous communication between microservices using Kafka & Schema Registry.
+
+
+Docker Services
+
+Zookeeper
+
+Kafka
+
+Schema Registry
+
+MongoDB
+
+PostgreSQL (event + wellness)
+
+Redis
+
+Keycloak
+
+
+## PART 3 – Circuit Breaker with Resilience4J
+
+Objective
+
+Introduce fault tolerance and graceful degradation.
+
+
+
+<<<<<<< HEAD
 
 # Editing this README
 
@@ -58,3 +124,13 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+=======
+```
+cd existing_repo
+git remote add origin https://gitlab.com/george-brown-college-group/student-wellness-hub.git
+git branch -M main
+git push -uf origin main
+```
+
+
+>>>>>>> 8d9c88d (Save local changes before syncing main)

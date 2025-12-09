@@ -1,11 +1,17 @@
 package com.gbc.goal.service;
 import com.gbc.goal.model.Goal;
 import com.gbc.goal.repository.GoalRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
+import com.gbc.goal.events.GoalCompletedEvent;
+import org.springframework.kafka.core.KafkaTemplate;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import com.gbc.goal.client.WellnessClient;
+
 
 import java.util.List;
 
@@ -49,12 +55,37 @@ public class GoalService {
                     @CacheEvict(value = "goals", allEntries = true)
             }
     )
+    public Goal completeGoal(String id) {
+        Goal goal = goalRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Goal not found"));
+
+        goal.setStatus("completed");
+
+        return goalRepository.save(goal);
+    }
+
+
     public void deleteGoal(String id) {
         System.out.println("🗑 Deleting goal + clearing caches... ID=" + id);
         goalRepository.deleteById(id);
     }
 
-    // ✅ Manually clear all caches
+    @Autowired
+    private WellnessClient wellnessClient;
+
+    @com.gbc.goal.service.CircuitBreaker(name = "wellnessService", fallbackMethod = "fallbackResources")
+    public List<String> getSuggestedResources(String category) {
+        return wellnessClient.getResourcesByCategory(category);
+    }
+
+    // ✅ Fallback Method
+    public List<String> fallbackResources(String category, Throwable ex) {
+        return List.of(
+                "Default Wellness Tip: Stay hydrated",
+                "Default Wellness Tip: Take short breaks"
+        );
+    }
+    //  Manually clear all caches
     @Caching(
             evict = {
                     @CacheEvict(value = "goal", allEntries = true),

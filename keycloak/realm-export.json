@@ -1,0 +1,53 @@
+{
+  "realm": "student-wellness",
+  "enabled": true,
+
+  "roles": {
+    "realm": [
+      { "name": "student" },
+      { "name": "staff" }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "wellness-client",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "wellness-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "standardFlowEnabled": false,
+      "enabled": true
+    }
+  ],
+
+  "users": [
+    {
+      "username": "student1",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["student"]
+    },
+    {
+      "username": "staff1",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "staff123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["staff"]
+    }
+  ]
+}

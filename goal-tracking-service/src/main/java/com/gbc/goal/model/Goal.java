@@ -16,6 +16,7 @@ public class Goal implements Serializable {
     private String status;
     private String category;
     private String targetDate;
+    private String userId;
 
     public Goal() {}
 
@@ -34,6 +35,13 @@ public class Goal implements Serializable {
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
 
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 

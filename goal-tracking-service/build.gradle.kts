@@ -34,6 +34,22 @@ dependencies {
     // JSON
     implementation("com.fasterxml.jackson.core:jackson-databind")
 
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+
+    //Kafka
+    implementation("org.springframework.kafka:spring-kafka")
+
+    //Resilience4J Circuit Breaker
+    implementation("org.springframework.boot:spring-boot-starter-aop")
+    implementation("io.github.resilience4j:resilience4j-spring-boot3:2.2.0")
+    implementation("io.github.resilience4j:resilience4j-circuitbreaker:2.2.0")
+
+    // Actuator for metrics
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+
+    // WebClient (already using)
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
+
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 

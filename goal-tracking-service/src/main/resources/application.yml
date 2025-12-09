@@ -14,11 +14,26 @@ spring:
     port: 6379
     timeout: 6000ms
 
+resilience4j:
+  circuitbreaker:
+    instances:
+      wellnessService:
+        failureRateThreshold: 50
+        slowCallRateThreshold: 50
+        slowCallDurationThreshold: 2s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 10s
+
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health,metrics
+
+
+
   endpoint:
     health:
       show-details: always
@@ -27,3 +42,4 @@ management:
       enabled: true
     redis:
       enabled: true
+
